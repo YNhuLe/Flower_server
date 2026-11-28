@@ -2,7 +2,8 @@ import crypto from "crypto";
 import axios from "axios";
 
 const MAILCHIMP_API_KEY = process.env.MAILCHIMP_API_KEY as string;
-const MAILCHIMP_SERVER_PREFIX = process.env.MAILCHIMP_SERVER_PREFIX;
+// const MAILCHIMP_SERVER_PREFIX = process.env.MAILCHIMP_SERVER_PREFIX;
+const MAILCHIMP_DC = MAILCHIMP_API_KEY.split("-")[1];
 const MAILCHIMP_LIST_ID = process.env.MAILCHIMP_LIST_ID as string;
 
 /**
@@ -10,7 +11,7 @@ const MAILCHIMP_LIST_ID = process.env.MAILCHIMP_LIST_ID as string;
  * baseURL and auth are set once instead of repeating them for each request. The username can be any string, but the password must be the API key.
  */
 const mailchimpClient = axios.create({
-  baseURL: `https://${MAILCHIMP_SERVER_PREFIX}.api.mailchimp.com/3.0`,
+  baseURL: `https://${MAILCHIMP_DC}.api.mailchimp.com/3.0`,
   auth: {
     username: "anystring",
     password: MAILCHIMP_API_KEY,
